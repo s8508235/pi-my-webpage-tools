@@ -150,12 +150,12 @@ export default function (pi: ExtensionAPI): void {
     },
   });
 
-  pi.registerCommand("summarize", {
-    description: "Summarize a web page: /summarize <url> [prompt]",
+  pi.registerCommand("website:summarize", {
+    description: "Summarize a web page: /website:summarize <url> [prompt]",
     handler: async (args: string, ctx: ExtensionCommandContext): Promise<void> => {
       const { url, rest: custom } = parseArgs(args);
-      if (!url) return ctx.ui.notify("Usage: /summarize <url> [prompt]", "warning");
-      const prompt = custom || "Summarize the page in a few bullet points.";
+      if (!url) return ctx.ui.notify("Usage: /website:summarize <url> [prompt]", "warning");
+      const prompt = custom || "Summarize the page in under three sentences, followed by a few bullet points.";
       // Fetch here and put the text in the message, so this works without tool calling.
       let page: string;
       try {
@@ -190,11 +190,11 @@ export default function (pi: ExtensionAPI): void {
     },
   });
 
-  pi.registerCommand("translate", {
-    description: "Translate a web page: /translate <url> [language]",
+  pi.registerCommand("website:translate", {
+    description: "Translate a web page: /website:translate <url> [language]",
     handler: async (args: string, ctx: ExtensionCommandContext): Promise<void> => {
       const { url, rest: language } = parseArgs(args);
-      if (!url) return ctx.ui.notify("Usage: /translate <url> [language]", "warning");
+      if (!url) return ctx.ui.notify("Usage: /website:translate <url> [language]", "warning");
       try {
         ctx.ui.notify(`Translating ${url} (long pages take a while)`, "info");
         const content = await translatePage(url, language || DEFAULT_LANGUAGE, ctx);
