@@ -1,5 +1,5 @@
 {
-  "name": "pi-webpage-summarize",
+  "name": "pi-my-webpage-tools",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -10,5 +10,10 @@
     "extensions": [
       "./index.ts"
     ]
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.10.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12"
   }
 }
